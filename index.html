@@ -1,0 +1,34 @@
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+  import { getFirestore, collection, addDoc } 
+  from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCqRBzjo5FP_5Zhp9e9WF8w1mONvZs0-lM",
+    authDomain: "jaro-2nd-ward-tracker.firebaseapp.com",
+    projectId: "jaro-2nd-ward-tracker",
+    storageBucket: "jaro-2nd-ward-tracker.firebasestorage.app",
+    messagingSenderId: "524591622323",
+    appId: "1:524591622323:web:08591b43469e5a6d64a8c6"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // 🔥 TEST FUNCTION
+  window.saveTest = async function () {
+    try {
+      await addDoc(collection(db, "test"), {
+        name: "May Test",
+        time: new Date()
+      });
+
+      alert("Saved to Firebase ✅");
+    } catch (e) {
+      console.error(e);
+      alert("Error ❌");
+    }
+  };
+</script>
+
+<button onclick="saveTest()">TEST FIREBASE</button>
